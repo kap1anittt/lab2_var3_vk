@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="rag" name="Вариант 3">
+    <mxGraphModel page="1" pageWidth="1400" pageHeight="650" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="docs" value="PDF и DOCX" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;">
+          <mxGeometry x="30" y="80" width="160" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="ingest" value="Загрузка и&lt;br&gt;извлечение текста" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;">
+          <mxGeometry x="290" y="80" width="160" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="chunk" value="Нарезка" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;">
+          <mxGeometry x="550" y="80" width="160" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="embed" value="Эмбеддинги" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;">
+          <mxGeometry x="810" y="80" width="160" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="PostgreSQL&lt;br&gt;с pgvector" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;">
+          <mxGeometry x="1070" y="80" width="160" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="question" value="Вопрос сотрудника" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;">
+          <mxGeometry x="30" y="345" width="160" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="search" value="Эмбеддинг вопроса&lt;br&gt;и гибридный поиск" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;">
+          <mxGeometry x="290" y="345" width="160" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="generate" value="Генерация ответа&lt;br&gt;(LLM)" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;">
+          <mxGeometry x="550" y="345" width="160" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="answer" value="Ответ и источники" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;">
+          <mxGeometry x="810" y="345" width="160" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="файлы" parent="1" edge="1" source="docs" target="ingest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="текст" parent="1" edge="1" source="ingest" target="chunk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="фрагменты" parent="1" edge="1" source="chunk" target="embed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" value="текст, векторы" parent="1" edge="1" source="embed" target="db" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" value="вопрос" parent="1" edge="1" source="question" target="search" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" value="запрос к индексу / найденные фрагменты" parent="1" edge="1" source="db" target="search" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=block;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150" y="235" />
+              <mxPoint x="370" y="235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" value="контекст" parent="1" edge="1" source="search" target="generate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" value="текст и ссылки" parent="1" edge="1" source="generate" target="answer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
